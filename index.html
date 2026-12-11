@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Computer Lab Inventory</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">▣</div>
+        <div>
+          <h1>School Computer Lab</h1>
+          <span>Inventory Management</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard">
+          <span>⌂</span> Dashboard
+        </button>
+        <button class="nav-item" data-page="inventory">
+          <span>▤</span> Inventory
+        </button>
+        <button class="nav-item" data-page="add">
+          <span>＋</span> Add Device
+        </button>
+        <button class="nav-item" data-page="maintenance">
+          <span>⚒</span> Maintenance
+        </button>
+        <button class="nav-item" data-page="layout">
+          <span>▦</span> Lab Layout
+        </button>
+        <button class="nav-item" data-page="reports">
+          <span>▥</span> Reports
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="lab-logo">▣</div>
+        <p>Better Management<br />for a Smarter Lab</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <button class="mobile-menu" id="mobileMenu">☰</button>
+        </div>
+        <div class="topbar-right">
+          <span class="notification">♢ <b>3</b></span>
+          <div class="admin-avatar">A</div>
+          <div>
+            <strong>Lab Admin</strong>
+            <small>Administrator</small>
+          </div>
+        </div>
+      </header>
+
+      <section class="content">
+
+        <!-- DASHBOARD -->
+        <div id="page-dashboard" class="page active-page">
+          <div class="page-heading">
+            <div>
+              <h2>Good Morning, Lab Admin! 👋</h2>
+              <p>Computer Lab 01 · Inventory Overview</p>
+            </div>
+            <div class="date-box">
+              <strong id="today"></strong>
+              <small id="clock"></small>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card blue">
+              <div class="stat-icon">▣</div>
+              <div>
+                <span>Total Items</span>
+                <strong id="totalItems">0</strong>
+                <a href="#" data-page-link="inventory">View all →</a>
+              </div>
+            </div>
+
+            <div class="stat-card green">
+              <div class="stat-icon">✓</div>
+              <div>
+                <span>Working</span>
+                <strong id="workingItems">0</strong>
+                <a href="#" data-page-link="inventory">View all →</a>
+              </div>
+            </div>
+
+            <div class="stat-card orange">
+              <div class="stat-icon">⚒</div>
+              <div>
+                <span>Under Repair</span>
+                <strong id="repairItems">0</strong>
+                <a href="#" data-page-link="maintenance">View all →</a>
+              </div>
+            </div>
+
+            <div class="stat-card red">
+              <div class="stat-icon">!</div>
+              <div>
+                <span>Damaged / Missing</span>
+                <strong id="damagedItems">0</strong>
+                <a href="#" data-page-link="inventory">View all →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-title">
+                <h3>⌕ Search Inventory</h3>
+              </div>
+              <div class="search-row">
+                <input id="dashboardSearch" type="text"
+                  placeholder="Search by ID, device name, brand, location..." />
+                <button class="primary-btn" id="dashboardSearchBtn">Search</button>
+              </div>
+            </div>
+
+            <div class="panel quick-panel">
+              <div class="panel-title">
+                <h3>⚡ Quick Actions</h3>
+              </div>
+              <div class="quick-actions">
+                <button class="quick green-btn" data-page-link="add">＋ Add New Device</button>
+                <button class="quick blue-btn" data-page-link="inventory">▤ View Inventory</button>
+                <button class="quick purple-btn" data-page-link="maintenance">⚒ Maintenance Records</button>
+                <button class="quick light-btn" data-page-link="reports">▥ Generate Report</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-grid lower">
+            <div class="panel">
+              <div class="panel-title">
+                <h3>▣ Recent Devices</h3>
+                <button class="text-btn" data-page-link="inventory">View All</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Device</th>
+                      <th>Brand / Model</th>
+                      <th>Location</th>
+                      <th>Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentTable"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-title">
+                <h3>▦ Lab Layout</h3>
+                <button class="text-btn" data-page-link="layout">View Full</button>
+              </div>
+              <div id="miniLayout" class="mini-layout"></div>
+              <div class="legend">
+                <span><i class="dot working"></i> Working</span>
+                <span><i class="dot repair"></i> Repair</span>
+                <span><i class="dot damaged"></i> Damaged</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <h3>▦ Inventory by Category</h3>
+            </div>
+            <div id="categoryCards" class="category-grid"></div>
+          </div>
+        </div>
+
+        <!-- INVENTORY -->
+        <div id="page-inventory" class="page">
+          <div class="page-heading">
+            <div>
+              <h2>Inventory</h2>
+              <p>Manage all laboratory equipment.</p>
+            </div>
+            <button class="primary-btn" data-page-link="add">＋ Add Device</button>
+          </div>
+
+          <div class="panel">
+            <div class="filter-row">
+              <input id="inventorySearch" type="text" placeholder="Search inventory..." />
+              <select id="statusFilter">
+                <option value="">All Status</option>
+                <option>Working</option>
+                <option>Under Repair</option>
+                <option>Damaged</option>
+                <option>Missing</option>
+              </select>
+              <button class="secondary-btn" id="clearFilters">Clear</button>
+            </div>
+
+            <div class="table-wrap">
+              <table class="full-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Device</th>
+                    <th>Brand</th>
+                    <th>Location</th>
+                    <th>Position</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADD DEVICE -->
+        <div id="page-add" class="page">
+          <div class="page-heading">
+            <div>
+              <h2 id="formTitle">Add New Device</h2>
+              <p>Register a computer or other laboratory equipment.</p>
+            </div>
+          </div>
+
+          <div class="panel form-panel">
+            <form id="deviceForm">
+              <input type="hidden" id="deviceId" />
+
+              <div class="form-grid">
+                <label>
+                  Inventory ID *
+                  <input id="inventory_code" required placeholder="PC-001" />
+                </label>
+
+                <label>
+                  Device Type *
+                  <select id="device_type" required>
+                    <option value="">Select type</option>
+                    <option>Computer</option>
+                    <option>Monitor</option>
+                    <option>Keyboard</option>
+                    <option>Mouse</option>
+                    <option>Laptop</option>
+                    <option>Printer</option>
+                    <option>Projector</option>
+                    <option>UPS</option>
+                    <option>Network Switch</option>
+                    <option>Router</option>
+                    <option>Webcam</option>
+                    <option>Speaker</option>
+                    <option>Headset</option>
+                    <option>Other Device</option>
+                  </select>
+                </label>
+
+                <label>
+                  Device Name *
+                  <input id="device_name" required placeholder="Desktop Computer" />
+                </label>
+
+                <label>
+                  Brand
+                  <input id="brand" placeholder="Dell" />
+                </label>
+
+                <label>
+                  Model
+                  <input id="model" placeholder="OptiPlex 3080" />
+                </label>
+
+                <label>
+                  Serial Number
+                  <input id="serial_number" placeholder="ABC123456" />
+                </label>
+
+                <label>
+                  Location
+                  <input id="location" value="Computer Lab 01" />
+                </label>
+
+                <label>
+                  Position
+                  <input id="position_name" placeholder="Row 1 - Seat 1" />
+                </label>
+
+                <label>
+                  Status
+                  <select id="status">
+                    <option>Working</option>
+                    <option>Under Repair</option>
+                    <option>Damaged</option>
+                    <option>Missing</option>
+                  </select>
+                </label>
+
+                <label>
+                  Condition
+                  <select id="item_condition">
+                    <option>Excellent</option>
+                    <option selected>Good</option>
+                    <option>Fair</option>
+                    <option>Poor</option>
+                  </select>
+                </label>
+
+                <label class="full-width">
+                  Remarks
+                  <textarea id="remarks" rows="4" placeholder="Additional information..."></textarea>
+                </label>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelForm">Cancel</button>
+                <button type="submit" class="primary-btn" id="saveBtn">＋ Save Device</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- MAINTENANCE -->
+        <div id="page-maintenance" class="page">
+          <div class="page-heading">
+            <div>
+              <h2>Maintenance</h2>
+              <p>Track repairs and equipment problems.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <h3>Maintenance Records</h3>
+              <button class="primary-btn" id="newMaintenanceBtn">＋ New Record</button>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Inventory ID</th>
+                    <th>Device</th>
+                    <th>Problem</th>
+                    <th>Reported</th>
+                    <th>Cost</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="maintenanceTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel hidden" id="maintenanceFormPanel">
+            <div class="panel-title"><h3>New Maintenance Record</h3></div>
+            <form id="maintenanceForm">
+              <div class="form-grid">
+                <label>
+                  Device *
+                  <select id="maintenance_device" required></select>
+                </label>
+                <label>
+                  Reported Date *
+                  <input id="reported_date" type="date" required />
+                </label>
+                <label class="full-width">
+                  Problem *
+                  <textarea id="problem" required rows="3"></textarea>
+                </label>
+                <label class="full-width">
+                  Repair Action
+                  <textarea id="repair_action" rows="3"></textarea>
+                </label>
+                <label>
+                  Cost (Rs.)
+                  <input id="cost" type="number" min="0" step="0.01" value="0" />
+                </label>
+                <label>
+                  Status
+                  <select id="maintenance_status">
+                    <option>Open</option>
+                    <option>In Progress</option>
+                    <option>Completed</option>
+                  </select>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="secondary-btn" id="cancelMaintenance">Cancel</button>
+                <button type="submit" class="primary-btn">Save Record</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- LAB LAYOUT -->
+        <div id="page-layout" class="page">
+          <div class="page-heading">
+            <div>
+              <h2>Lab Layout</h2>
+              <p>Visual view of computer positions.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="lab-room">
+              <div class="teacher-desk">Teacher Desk</div>
+              <div id="fullLayout" class="full-layout"></div>
+              <div class="door">Door</div>
+            </div>
+            <div class="legend large">
+              <span><i class="dot working"></i> Working</span>
+              <span><i class="dot repair"></i> Under Repair</span>
+              <span><i class="dot damaged"></i> Damaged / Missing</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORTS -->
+        <div id="page-reports" class="page">
+          <div class="page-heading">
+            <div>
+              <h2>Reports</h2>
+              <p>Quick summary of the computer laboratory.</p>
+            </div>
+            <button class="primary-btn" id="printReport">🖨 Print Report</button>
+          </div>
+
+          <div class="report-grid">
+            <div class="report-card">
+              <span>Total Items</span>
+              <strong id="reportTotal">0</strong>
+            </div>
+            <div class="report-card">
+              <span>Working</span>
+              <strong id="reportWorking">0</strong>
+            </div>
+            <div class="report-card">
+              <span>Under Repair</span>
+              <strong id="reportRepair">0</strong>
+            </div>
+            <div class="report-card">
+              <span>Damaged / Missing</span>
+              <strong id="reportDamaged">0</strong>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><h3>Category Summary</h3></div>
+            <div id="reportCategories" class="category-grid"></div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- DETAILS MODAL -->
+  <div class="modal" id="detailsModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal">×</button>
+      <div id="detailsContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
